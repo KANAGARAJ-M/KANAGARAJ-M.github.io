@@ -18,7 +18,6 @@
       <a href="#top" class="brand">KANAGARAJ</a>
       <nav class="nav" aria-label="Primary">
         <a href="#about">About</a>
-        <a href="#seng">SENG</a>
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -28,34 +27,74 @@
   <main id="top">
     <section class="hero">
       <div class="hero-grid-bg" aria-hidden="true"></div>
-      <div class="container hero-content">
-        <p class="role hero-anim" style="--delay: 40ms">
-          <span class="role-static">KANAGARAJ / </span>
-          <span class="role-rotator" id="role-rotator">Software Developer</span>
-          <span class="cursor" aria-hidden="true">|</span>
-        </p>
-        <h1 class="hero-anim" style="--delay: 140ms">KANAGARAJ</h1>
-        <p class="bio hero-anim" style="--delay: 240ms">
-          Creator of <a href="https://github.com/KANAGARAJ-M/SENG" target="_blank" rel="noopener noreferrer">SENG</a>.
-          I build programming languages, developer tools, security utilities, and open source packages.
-        </p>
-        <div class="hero-links hero-anim" style="--delay: 340ms">
-          <a href="https://github.com/KANAGARAJ-M" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            GitHub Profile
-          </a>
-          <a href="mailto:kanagarajm638@gmail.com" class="btn btn-secondary">
-            kanagarajm638@gmail.com
-          </a>
+      <div class="container hero-layout">
+        <div class="hero-left">
+          <p class="role hero-anim" style="--delay: 40ms">
+            <span class="role-static">KANAGARAJ / </span>
+            <span class="role-rotator" id="role-rotator">Software Developer</span>
+            <span class="cursor" aria-hidden="true">|</span>
+          </p>
+          <h1 class="hero-anim" style="--delay: 120ms">KANAGARAJ</h1>
+          <p class="bio hero-anim" style="--delay: 200ms">
+            Creator of <a href="https://github.com/KANAGARAJ-M/SENG" target="_blank" rel="noopener noreferrer">SENG</a>.
+            I build programming languages, developer tools, security utilities, and open source packages.
+          </p>
+          <div class="hero-links hero-anim" style="--delay: 280ms">
+            <a href="https://github.com/KANAGARAJ-M" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              GitHub Profile
+            </a>
+            <a href="mailto:kanagarajm638@gmail.com" class="btn btn-secondary">
+              kanagarajm638@gmail.com
+            </a>
+          </div>
         </div>
+
+        <aside class="hero-right hero-anim" style="--delay: 220ms" aria-label="Featured project">
+          <div class="featured-box spotlight-card">
+            <div class="featured-tag">Featured Project</div>
+            <div class="featured-header">
+              <h2>SENG Language</h2>
+              <a
+                href="https://github.com/KANAGARAJ-M/SENG"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="repo-link"
+              >
+                KANAGARAJ-M/SENG <span class="arrow-inline">&nearr;</span>
+              </a>
+            </div>
+            <p>
+              My programming language project focused on language design, parsing, and execution.
+            </p>
+            <div class="meta-row">
+              <span>Language Design</span>
+              <span>Open Source</span>
+              <span>Creator &amp; Maintainer</span>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-value">14</span>
+              <span class="stat-label">Public Projects</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">SENG</span>
+              <span class="stat-label">Flagship Language</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">OSS</span>
+              <span class="stat-label">Active Contributor</span>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
     <section id="about" class="section reveal">
-      <div class="container two-col">
-        <div>
+      <div class="container about-grid">
+        <div class="about-block">
           <h2>About</h2>
-        </div>
-        <div class="prose">
           <p>
             I am a developer working on programming languages, developer tooling, security utilities,
             and UI packages. Most of my projects are open source on GitHub, including
@@ -67,33 +106,26 @@
             automated bug hunters, and reusable UI libraries.
           </p>
         </div>
-      </div>
-    </section>
 
-    <section id="seng" class="section reveal">
-      <div class="container two-col">
-        <div>
-          <h2>Featured</h2>
-        </div>
-        <div class="featured-box spotlight-card">
-          <div class="featured-header">
-            <h3>SENG Language</h3>
-            <a
-              href="https://github.com/KANAGARAJ-M/SENG"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="repo-link"
-            >
-              github.com/KANAGARAJ-M/SENG <span class="arrow-inline">&nearr;</span>
-            </a>
-          </div>
-          <p>
-            My programming language project focused on language design, parsing, and execution.
-          </p>
-          <div class="meta-row">
-            <span>Language Design</span>
-            <span>Open Source</span>
-            <span>Creator &amp; Maintainer</span>
+        <div class="focus-block">
+          <h2>Focus Areas</h2>
+          <div class="focus-grid">
+            <div class="focus-item">
+              <h3>Languages &amp; Systems</h3>
+              <p>Syntax, parsing, execution engines, and research environments.</p>
+            </div>
+            <div class="focus-item">
+              <h3>Security &amp; Bug Tooling</h3>
+              <p>Automated bug hunting, tracking, and signing key utilities.</p>
+            </div>
+            <div class="focus-item">
+              <h3>Developer Tools</h3>
+              <p>Plugins, package utilities, ID generators, and webviews.</p>
+            </div>
+            <div class="focus-item">
+              <h3>UI &amp; Forms</h3>
+              <p>Reusable form builders, input validation, themes, and styles.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -106,8 +138,8 @@
           <p>Public repositories across languages, systems, security tools, and UI packages.</p>
         </div>
 
-        <div class="category">
-          <h3 class="category-title reveal">Languages &amp; Systems</h3>
+        <div class="category reveal">
+          <h3 class="category-title">Languages &amp; Systems</h3>
           <div class="grid">
             <a href="https://github.com/KANAGARAJ-M/SENG" target="_blank" rel="noopener noreferrer" class="card spotlight-card reveal-card">
               <div class="card-top">
@@ -138,8 +170,8 @@
           </div>
         </div>
 
-        <div class="category">
-          <h3 class="category-title reveal">Security &amp; Bug Tooling</h3>
+        <div class="category reveal">
+          <h3 class="category-title">Security &amp; Bug Tooling</h3>
           <div class="grid">
             <a href="https://github.com/KANAGARAJ-M/bughunter" target="_blank" rel="noopener noreferrer" class="card spotlight-card reveal-card">
               <div class="card-top">
@@ -170,8 +202,8 @@
           </div>
         </div>
 
-        <div class="category">
-          <h3 class="category-title reveal">Developer Tools &amp; Plugins</h3>
+        <div class="category reveal">
+          <h3 class="category-title">Developer Tools &amp; Plugins</h3>
           <div class="grid">
             <a href="https://github.com/KANAGARAJ-M/openclaw-plugin-email-sender" target="_blank" rel="noopener noreferrer" class="card spotlight-card reveal-card">
               <div class="card-top">
@@ -211,8 +243,8 @@
           </div>
         </div>
 
-        <div class="category">
-          <h3 class="category-title reveal">UI, Forms &amp; Styling Packages</h3>
+        <div class="category reveal">
+          <h3 class="category-title">UI, Forms &amp; Styling Packages</h3>
           <div class="grid">
             <a href="https://github.com/bluedev-in/input_forms" target="_blank" rel="noopener noreferrer" class="card spotlight-card reveal-card">
               <div class="card-top">
@@ -255,20 +287,16 @@
     </section>
 
     <section id="contact" class="section reveal">
-      <div class="container two-col">
+      <div class="container contact-bar">
         <div>
           <h2>Contact</h2>
+          <p>Open to collaborating on open source projects, developer tools, and software engineering work.</p>
         </div>
-        <div class="contact-content">
-          <p>
-            Open to collaborating on open source projects, developer tools, and software engineering work.
-          </p>
-          <div class="contact-links">
-            <a href="mailto:kanagarajm638@gmail.com">kanagarajm638@gmail.com</a>
-            <a href="https://github.com/KANAGARAJ-M" target="_blank" rel="noopener noreferrer">
-              github.com/KANAGARAJ-M <span class="arrow-inline">&nearr;</span>
-            </a>
-          </div>
+        <div class="contact-links">
+          <a href="mailto:kanagarajm638@gmail.com" class="btn btn-secondary">kanagarajm638@gmail.com</a>
+          <a href="https://github.com/KANAGARAJ-M" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            github.com/KANAGARAJ-M <span class="arrow-inline">&nearr;</span>
+          </a>
         </div>
       </div>
     </section>
