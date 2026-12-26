@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KANAGARAJ — Developer, Open Source Contributor &amp; Creator of SENG</title>
+  <meta
+    name="description"
+    content="Portfolio of KANAGARAJ — software developer, open source contributor, and creator of the SENG programming language."
+  />
+  <meta property="og:title" content="KANAGARAJ — Developer &amp; Creator of SENG Language" />
+  <meta
+    property="og:description"
+    content="Software developer, open source contributor, and creator of SENG Language."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("theme");
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && prefersDark)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="KANAGARAJ Home">
+        <span class="brand-mark" aria-hidden="true">K/</span>
+        <span class="brand-name">KANAGARAJ</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#seng">SENG</a>
+        <a href="#work">Work</a>
+        <a href="#focus">Focus</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Toggle color theme"
+          aria-pressed="false"
+        >
+          <span class="theme-label">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero / Masthead -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Developer &middot; Open Source &middot; Language Design</span>
+          </div>
+
+          <h1>
+            Building developer tools, open source software, and the
+            <span class="accent-underline">SENG</span> language.
+          </h1>
+
+          <p class="lead">
+            I’m <strong>KANAGARAJ</strong>, a software developer focused on programming
+            languages, clean systems architecture, and open source collaboration.
+            I enjoy turning complex technical ideas into fast, approachable tools.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#seng" class="btn btn-primary">Explore SENG Language</a>
+            <a
+              href="https://github.com/KANAGARAJ-M"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              GitHub &nearr;
+            </a>
+            <a href="#contact" class="btn btn-ghost">Get in touch</a>
+          </div>
+
+          <dl class="hero-meta">
+            <div>
+              <dt>Primary Creation</dt>
+              <dd>SENG Language</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>Compilers, Tooling &amp; OSS</dd>
+            </div>
+            <div>
+              <dt>Handle</dt>
+              <dd><span class="mono">@KANAGARAJ-M</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Interactive SENG Showcase -->
+        <aside class="code-panel" aria-label="SENG Language code preview">
+          <div class="code-panel-bar">
+            <div class="code-tabs" role="tablist" aria-label="SENG code examples">
+              <button
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="code-view"
+                data-tab="hello"
+                class="code-tab is-active"
+              >
+                hello.seng
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="code-view"
+                data-tab="pipeline"
+                class="code-tab"
+              >
+                pipeline.seng
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="code-view"
+                data-tab="oss"
+                class="code-tab"
+              >
+                profile.seng
+              </button>
+            </div>
+
+            <div class="code-actions">
+              <button type="button" id="run-sample" class="code-action-btn">Run</button>
+              <button type="button" id="copy-sample" class="code-action-btn">Copy</button>
+            </div>
+          </div>
+
+          <pre id="code-view" class="code-body" tabindex="0"><code id="code-content"></code></pre>
+
+          <div class="code-output" id="code-output" aria-live="polite">
+            <span class="output-prompt">$ seng run hello.seng</span>
+            <span id="output-text" class="output-text">Click "Run" to preview output</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Featured Work: SENG Language -->
+    <section id="seng" class="section section-ruled">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index mono">01</span>
+          <div>
+            <h2>SENG Language</h2>
+            <p class="section-sub">
+              Designed and created from the ground up with clarity, expressiveness, and practical tooling in mind.
+            </p>
+          </div>
+        </div>
+
+        <div class="seng-layout">
+          <div class="seng-narrative">
+            <p>
+              <strong>SENG</strong> is my flagship language project—built out of a desire to
+              explore how syntax, semantics, and developer ergonomics work together beneath the
+              hood. Creating a language means designing every layer: lexical analysis, parsing,
+              diagnostics, and execution.
+            </p>
+            <p>
+              The goal behind SENG is straightforward: keep the mental model clean, make errors
+              genuinely helpful, and build a foundation that welcomes open source contributors.
+            </p>
+            <div class="inline-links">
+              <a
+                href="https://github.com/KANAGARAJ-M"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link"
+              >
+                View repositories on GitHub &nearr;
+              </a>
+            </div>
+          </div>
+
+          <div class="spec-grid">
+            <div class="spec-item">
+              <span class="spec-label mono">Design Goal</span>
+              <p class="spec-value">Readable syntax paired with predictable, transparent execution.</p>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label mono">Architecture</span>
+              <p class="spec-value">Modular lexer, AST parser, and clean runtime boundaries.</p>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label mono">Community</span>
+              <p class="spec-value">Openly developed with clear structure for contributors.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Source & Projects Index -->
+    <section id="work" class="section section-ruled">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index mono">02</span>
+          <div>
+            <h2>Selected Work &amp; Open Source</h2>
+            <p class="section-sub">
+              Core projects, language experiments, and community contributions. Select any row for technical notes.
+            </p>
+          </div>
+        </div>
+
+        <div class="work-list">
+          <article class="work-item">
+            <button
+              type="button"
+              class="work-trigger"
+              aria-expanded="false"
+              aria-controls="work-detail-1"
+            >
+              <span class="work-num mono">01</span>
+              <span class="work-title">
+                <strong>SENG Language</strong>
+                <span class="work-role">Creator &amp; Lead Maintainer</span>
+              </span>
+              <span class="work-tags mono">Language Design &middot; Tooling</span>
+              <span class="work-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="work-detail-1" class="work-detail" hidden>
+              <p>
+                End-to-end language design and implementation, covering tokenization, AST
+                construction, evaluation/execution, and developer-facing diagnostics.
+              </p>
+              <a
+                href="https://github.com/KANAGARAJ-M"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link"
+              >
+                Explore on GitHub &nearr;
+              </a>
+            </div>
+          </article>
+
+          <article class="work-item">
+            <button
+              type="button"
+              class="work-trigger"
+              aria-expanded="false"
+              aria-controls="work-detail-2"
+            >
+              <span class="work-num mono">02</span>
+              <span class="work-title">
+                <strong>Open Source Contributions</strong>
+                <span class="work-role">Contributor</span>
+              </span>
+              <span class="work-tags mono">PRs &middot; Bug Fixes &middot; Docs</span>
+              <span class="work-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="work-detail-2" class="work-detail" hidden>
+              <p>
+                Active open source contributor focused on improving developer tools, fixing edge
+                cases, refining documentation, and collaborating with maintainers across public
+                repositories.
+              </p>
+              <a
+                href="https://github.com/KANAGARAJ-M"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link"
+              >
+                See GitHub activity &nearr;
+              </a>
+            </div>
+          </article>
+
+          <article class="work-item">
+            <button
+              type="button"
+              class="work-trigger"
+              aria-expanded="false"
+              aria-controls="work-detail-3"
+            >
+              <span class="work-num mono">03</span>
+              <span class="work-title">
+                <strong>Developer CLI &amp; Utilities</strong>
+                <span class="work-role">Author</span>
+              </span>
+              <span class="work-tags mono">CLI &middot; Automation &middot; DX</span>
+              <span class="work-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="work-detail-3" class="work-detail" hidden>
+              <p>
+                Lightweight command-line utilities and workflow scripts built to reduce friction in
+                daily engineering, testing, and project scaffolding.
+              </p>
+              <a
+                href="https://github.com/KANAGARAJ-M"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link"
+              >
+                Browse repositories &nearr;
+              </a>
+            </div>
+          </article>
+
+          <article class="work-item">
+            <button
+              type="button"
+              class="work-trigger"
+              aria-expanded="false"
+              aria-controls="work-detail-4"
+            >
+              <span class="work-num mono">04</span>
+              <span class="work-title">
+                <strong>Web &amp; Application Engineering</strong>
+                <span class="work-role">Full-Stack Developer</span>
+              </span>
+              <span class="work-tags mono">Frontend &middot; Backend &middot; APIs</span>
+              <span class="work-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="work-detail-4" class="work-detail" hidden>
+              <p>
+                Designing and shipping fast, accessible web interfaces and reliable backend
+                services with clean separation of concerns and strong maintainability.
+              </p>
+              <a
+                href="https://github.com/KANAGARAJ-M"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link"
+              >
+                View profile &nearr;
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Focus -->
+    <section id="focus" class="section section-ruled">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index mono">03</span>
+          <div>
+            <h2>Engineering Focus</h2>
+            <p class="section-sub">
+              Principles and areas where I spend most of my time.
+            </p>
+          </div>
+        </div>
+
+        <div class="focus-columns">
+          <div class="focus-col">
+            <h3>Language &amp; Tooling</h3>
+            <p>
+              Lexers, parsers, AST design, and developer ergonomics. I care deeply about how tools
+              communicate with engineers through clear diagnostics and fast feedback loops.
+            </p>
+          </div>
+          <div class="focus-col">
+            <h3>Open Source Craft</h3>
+            <p>
+              Writing readable code, documenting architectural decisions, and shipping focused pull
+              requests that respect existing project conventions and maintainers’ time.
+            </p>
+          </div>
+          <div class="focus-col">
+            <h3>Systems &amp; Web</h3>
+            <p>
+              Building responsive, accessible web applications and dependable backend services
+              without unnecessary dependencies or bloated abstractions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section section-ruled">
+      <div class="container contact-layout">
+        <div class="section-header">
+          <span class="section-index mono">04</span>
+          <div>
+            <h2>Let’s Connect</h2>
+            <p class="section-sub">
+              Open to collaborating on open source projects, language tooling, and software engineering roles.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-actions">
+          <div class="contact-row">
+            <span class="contact-label mono">Email</span>
+            <div class="contact-value-group">
+              <a href="mailto:kanagarajm638@gmail.com" class="contact-link">
+                kanagarajm638@gmail.com
+              </a>
+              <button type="button" id="copy-email" class="btn-inline">Copy</button>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <span class="contact-label mono">GitHub</span>
+            <a
+              href="https://github.com/KANAGARAJ-M"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-link"
+            >
+              github.com/KANAGARAJ-M &nearr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="mono">&copy; <span id="year"></span> KANAGARAJ &middot; Creator of SENG Language</p>
+      <a href="#top" class="text-link">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
