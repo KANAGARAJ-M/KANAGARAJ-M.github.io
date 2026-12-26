@@ -3,436 +3,270 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KANAGARAJ — Developer, Open Source Contributor &amp; Creator of SENG</title>
+  <title>KANAGARAJ | Developer &amp; Creator of SENG</title>
   <meta
     name="description"
-    content="Portfolio of KANAGARAJ — software developer, open source contributor, and creator of the SENG programming language."
-  />
-  <meta property="og:title" content="KANAGARAJ — Developer &amp; Creator of SENG Language" />
-  <meta
-    property="og:description"
-    content="Software developer, open source contributor, and creator of SENG Language."
-  />
-  <meta property="og:type" content="website" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet"
+    content="Portfolio of KANAGARAJ: Software Developer, Open Source Contributor, and Creator of SENG Language."
   />
   <link rel="stylesheet" href="styles.css" />
-  <script>
-    (function () {
-      var saved = localStorage.getItem("theme");
-      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      if (saved === "dark" || (!saved && prefersDark)) {
-        document.documentElement.setAttribute("data-theme", "dark");
-      }
-    })();
-  </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="KANAGARAJ Home">
-        <span class="brand-mark" aria-hidden="true">K/</span>
-        <span class="brand-name">KANAGARAJ</span>
-      </a>
-
-      <nav class="site-nav" aria-label="Primary">
+      <a href="#top" class="brand">KANAGARAJ</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#about">About</a>
         <a href="#seng">SENG</a>
-        <a href="#work">Work</a>
-        <a href="#focus">Focus</a>
+        <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </nav>
-
-      <div class="header-actions">
-        <button
-          type="button"
-          id="theme-toggle"
-          class="theme-toggle"
-          aria-label="Toggle color theme"
-          aria-pressed="false"
-        >
-          <span class="theme-label">Dark</span>
-        </button>
-      </div>
     </div>
   </header>
 
-  <main id="main">
-    <!-- Hero / Masthead -->
-    <section id="top" class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Developer &middot; Open Source &middot; Language Design</span>
-          </div>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="role hero-anim" style="--delay: 40ms">
+          <span class="role-static">KANAGARAJ / </span>
+          <span class="role-rotator" id="role-rotator">Software Developer</span>
+          <span class="cursor" aria-hidden="true">|</span>
+        </p>
+        <h1 class="hero-anim" style="--delay: 140ms">KANAGARAJ</h1>
+        <p class="bio hero-anim" style="--delay: 240ms">
+          Creator of <a href="https://github.com/KANAGARAJ-M/SENG" target="_blank" rel="noopener noreferrer">SENG</a>.
+          I build programming languages, developer tools, security utilities, and open source packages.
+        </p>
+        <div class="hero-links hero-anim" style="--delay: 340ms">
+          <a href="https://github.com/KANAGARAJ-M" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            GitHub Profile
+          </a>
+          <a href="mailto:kanagarajm638@gmail.com" class="btn btn-secondary">
+            kanagarajm638@gmail.com
+          </a>
+        </div>
+      </div>
+    </section>
 
-          <h1>
-            Building developer tools, open source software, and the
-            <span class="accent-underline">SENG</span> language.
-          </h1>
-
-          <p class="lead">
-            I’m <strong>KANAGARAJ</strong>, a software developer focused on programming
-            languages, clean systems architecture, and open source collaboration.
-            I enjoy turning complex technical ideas into fast, approachable tools.
+    <section id="about" class="section reveal">
+      <div class="container two-col">
+        <div>
+          <h2>About</h2>
+        </div>
+        <div class="prose">
+          <p>
+            I am a developer working on programming languages, developer tooling, security utilities,
+            and UI packages. Most of my projects are open source on GitHub, including
+            <strong>SENG</strong>, <strong>ResearchOS</strong>, <strong>brainmesh</strong>,
+            <strong>input_forms</strong>, and <strong>auto_form_builder</strong>.
           </p>
+          <p>
+            I like building tools that solve real workflow problems: compilers, CLI utilities,
+            automated bug hunters, and reusable UI libraries.
+          </p>
+        </div>
+      </div>
+    </section>
 
-          <div class="hero-cta">
-            <a href="#seng" class="btn btn-primary">Explore SENG Language</a>
+    <section id="seng" class="section reveal">
+      <div class="container two-col">
+        <div>
+          <h2>Featured</h2>
+        </div>
+        <div class="featured-box spotlight-card">
+          <div class="featured-header">
+            <h3>SENG Language</h3>
             <a
-              href="https://github.com/KANAGARAJ-M"
+              href="https://github.com/KANAGARAJ-M/SENG"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-secondary"
+              class="repo-link"
             >
-              GitHub &nearr;
+              github.com/KANAGARAJ-M/SENG <span class="arrow-inline">&nearr;</span>
             </a>
-            <a href="#contact" class="btn btn-ghost">Get in touch</a>
           </div>
-
-          <dl class="hero-meta">
-            <div>
-              <dt>Primary Creation</dt>
-              <dd>SENG Language</dd>
-            </div>
-            <div>
-              <dt>Focus</dt>
-              <dd>Compilers, Tooling &amp; OSS</dd>
-            </div>
-            <div>
-              <dt>Handle</dt>
-              <dd><span class="mono">@KANAGARAJ-M</span></dd>
-            </div>
-          </dl>
+          <p>
+            My programming language project focused on language design, parsing, and execution.
+          </p>
+          <div class="meta-row">
+            <span>Language Design</span>
+            <span>Open Source</span>
+            <span>Creator &amp; Maintainer</span>
+          </div>
         </div>
-
-        <!-- Interactive SENG Showcase -->
-        <aside class="code-panel" aria-label="SENG Language code preview">
-          <div class="code-panel-bar">
-            <div class="code-tabs" role="tablist" aria-label="SENG code examples">
-              <button
-                type="button"
-                role="tab"
-                aria-selected="true"
-                aria-controls="code-view"
-                data-tab="hello"
-                class="code-tab is-active"
-              >
-                hello.seng
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected="false"
-                aria-controls="code-view"
-                data-tab="pipeline"
-                class="code-tab"
-              >
-                pipeline.seng
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected="false"
-                aria-controls="code-view"
-                data-tab="oss"
-                class="code-tab"
-              >
-                profile.seng
-              </button>
-            </div>
-
-            <div class="code-actions">
-              <button type="button" id="run-sample" class="code-action-btn">Run</button>
-              <button type="button" id="copy-sample" class="code-action-btn">Copy</button>
-            </div>
-          </div>
-
-          <pre id="code-view" class="code-body" tabindex="0"><code id="code-content"></code></pre>
-
-          <div class="code-output" id="code-output" aria-live="polite">
-            <span class="output-prompt">$ seng run hello.seng</span>
-            <span id="output-text" class="output-text">Click "Run" to preview output</span>
-          </div>
-        </aside>
       </div>
     </section>
 
-    <!-- Featured Work: SENG Language -->
-    <section id="seng" class="section section-ruled">
+    <section id="projects" class="section">
       <div class="container">
-        <div class="section-header">
-          <span class="section-index mono">01</span>
-          <div>
-            <h2>SENG Language</h2>
-            <p class="section-sub">
-              Designed and created from the ground up with clarity, expressiveness, and practical tooling in mind.
-            </p>
+        <div class="section-intro reveal">
+          <h2>Open Source &amp; Projects</h2>
+          <p>Public repositories across languages, systems, security tools, and UI packages.</p>
+        </div>
+
+        <div class="category">
+          <h3 class="category-title reveal">Languages &amp; Systems</h3>
+          <div class="grid">
+            <a href="https://github.com/KANAGARAJ-M/SENG" target="_blank" rel="noopener noreferrer" class="card spotlight-card reveal-card">
+              <div class="card-top">
+                <span class="card-title">SENG</span>
+                <span class="arrow">&nearr;</span>
+              </div>
+              <p class="card-desc">Programming language project.</p>
+              <span class="card-repo">KANAGARAJ-M/SENG</span>
+            </a>
+
+            <a href="https://github.com/KANAGARAJ-M/ResearchOS" target="_blank" rel="noopener noreferrer" class="card spotlight-card reveal-card">
+              <div class="card-top">
+                <span class="card-title">ResearchOS</span>
+                <span class="arrow">&nearr;</span>
+              </div>
+              <p class="card-desc">Research workspace and operating environment.</p>
+              <span class="card-repo">KANAGARAJ-M/ResearchOS</span>
+            </a>
+
+            <a href="https://github.com/KANAGARAJ-M/brainmesh" target="_blank" rel="noopener noreferrer" class="card spotlight-card reveal-card">
+              <div class="card-top">
+                <span class="card-title">brainmesh</span>
+                <span class="arrow">&nearr;</span>
+              </div>
+              <p class="card-desc">Connected knowledge and mesh architecture project.</p>
+              <span class="card-repo">KANAGARAJ-M/brainmesh</span>
+            </a>
           </div>
         </div>
 
-        <div class="seng-layout">
-          <div class="seng-narrative">
-            <p>
-              <strong>SENG</strong> is my flagship language project—built out of a desire to
-              explore how syntax, semantics, and developer ergonomics work together beneath the
-              hood. Creating a language means designing every layer: lexical analysis, parsing,
-              diagnostics, and execution.
-            </p>
-            <p>
-              The goal behind SENG is straightforward: keep the mental model clean, make errors
-              genuinely helpful, and build a foundation that welcomes open source contributors.
-            </p>
-            <div class="inline-links">
-              <a
-                href="https://github.com/KANAGARAJ-M"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-link"
-              >
-                View repositories on GitHub &nearr;
-              </a>
-            </div>
-          </div>
+        <div class="category">
+          <h3 class="category-title reveal">Security &amp; Bug Tooling</h3>
+          <div class="grid">
+            <a href="https://github.com/KANAGARAJ-M/bughunter" target="_blank" rel="noopener noreferrer" class="card spotlight-card reveal-card">
+              <div class="card-top">
+                <span class="card-title">bughunter</span>
+                <span class="arrow">&nearr;</span>
+              </div>
+              <p class="card-desc">Automated bug discovery and hunting utility.</p>
+              <span class="card-repo">KANAGARAJ-M/bughunter</span>
+            </a>
 
-          <div class="spec-grid">
-            <div class="spec-item">
-              <span class="spec-label mono">Design Goal</span>
-              <p class="spec-value">Readable syntax paired with predictable, transparent execution.</p>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label mono">Architecture</span>
-              <p class="spec-value">Modular lexer, AST parser, and clean runtime boundaries.</p>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label mono">Community</span>
-              <p class="spec-value">Openly developed with clear structure for contributors.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+            <a href="https://github.com/KANAGARAJ-M/bugs" target="_blank" rel="noopener noreferrer" class="card spotlight-card reveal-card">
+              <div class="card-top">
+                <span class="card-title">bugs</span>
+                <span class="arrow">&nearr;</span>
+              </div>
+              <p class="card-desc">Bug tracking, write-ups, and issue tooling.</p>
+              <span class="card-repo">KANAGARAJ-M/bugs</span>
+            </a>
 
-    <!-- Open Source & Projects Index -->
-    <section id="work" class="section section-ruled">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-index mono">02</span>
-          <div>
-            <h2>Selected Work &amp; Open Source</h2>
-            <p class="section-sub">
-              Core projects, language experiments, and community contributions. Select any row for technical notes.
-            </p>
+            <a href="https://github.com/KANAGARAJ-M/generate_signin_key" target="_blank" rel="noopener noreferrer" class="card spotlight-card reveal-card">
+              <div class="card-top">
+                <span class="card-title">generate_signin_key</span>
+                <span class="arrow">&nearr;</span>
+              </div>
+              <p class="card-desc">Utility to generate app signing keys.</p>
+              <span class="card-repo">KANAGARAJ-M/generate_signin_key</span>
+            </a>
           </div>
         </div>
 
-        <div class="work-list">
-          <article class="work-item">
-            <button
-              type="button"
-              class="work-trigger"
-              aria-expanded="false"
-              aria-controls="work-detail-1"
-            >
-              <span class="work-num mono">01</span>
-              <span class="work-title">
-                <strong>SENG Language</strong>
-                <span class="work-role">Creator &amp; Lead Maintainer</span>
-              </span>
-              <span class="work-tags mono">Language Design &middot; Tooling</span>
-              <span class="work-toggle-icon" aria-hidden="true">+</span>
-            </button>
-            <div id="work-detail-1" class="work-detail" hidden>
-              <p>
-                End-to-end language design and implementation, covering tokenization, AST
-                construction, evaluation/execution, and developer-facing diagnostics.
-              </p>
-              <a
-                href="https://github.com/KANAGARAJ-M"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-link"
-              >
-                Explore on GitHub &nearr;
-              </a>
-            </div>
-          </article>
+        <div class="category">
+          <h3 class="category-title reveal">Developer Tools &amp; Plugins</h3>
+          <div class="grid">
+            <a href="https://github.com/KANAGARAJ-M/openclaw-plugin-email-sender" target="_blank" rel="noopener noreferrer" class="card spotlight-card reveal-card">
+              <div class="card-top">
+                <span class="card-title">openclaw-plugin-email-sender</span>
+                <span class="arrow">&nearr;</span>
+              </div>
+              <p class="card-desc">Email sender plugin built for OpenClaw.</p>
+              <span class="card-repo">KANAGARAJ-M/openclaw-plugin-email-sender</span>
+            </a>
 
-          <article class="work-item">
-            <button
-              type="button"
-              class="work-trigger"
-              aria-expanded="false"
-              aria-controls="work-detail-2"
-            >
-              <span class="work-num mono">02</span>
-              <span class="work-title">
-                <strong>Open Source Contributions</strong>
-                <span class="work-role">Contributor</span>
-              </span>
-              <span class="work-tags mono">PRs &middot; Bug Fixes &middot; Docs</span>
-              <span class="work-toggle-icon" aria-hidden="true">+</span>
-            </button>
-            <div id="work-detail-2" class="work-detail" hidden>
-              <p>
-                Active open source contributor focused on improving developer tools, fixing edge
-                cases, refining documentation, and collaborating with maintainers across public
-                repositories.
-              </p>
-              <a
-                href="https://github.com/KANAGARAJ-M"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-link"
-              >
-                See GitHub activity &nearr;
-              </a>
-            </div>
-          </article>
+            <a href="https://github.com/KANAGARAJ-M/change_package_name" target="_blank" rel="noopener noreferrer" class="card spotlight-card reveal-card">
+              <div class="card-top">
+                <span class="card-title">change_package_name</span>
+                <span class="arrow">&nearr;</span>
+              </div>
+              <p class="card-desc">Tool to rename application package identifiers.</p>
+              <span class="card-repo">KANAGARAJ-M/change_package_name</span>
+            </a>
 
-          <article class="work-item">
-            <button
-              type="button"
-              class="work-trigger"
-              aria-expanded="false"
-              aria-controls="work-detail-3"
-            >
-              <span class="work-num mono">03</span>
-              <span class="work-title">
-                <strong>Developer CLI &amp; Utilities</strong>
-                <span class="work-role">Author</span>
-              </span>
-              <span class="work-tags mono">CLI &middot; Automation &middot; DX</span>
-              <span class="work-toggle-icon" aria-hidden="true">+</span>
-            </button>
-            <div id="work-detail-3" class="work-detail" hidden>
-              <p>
-                Lightweight command-line utilities and workflow scripts built to reduce friction in
-                daily engineering, testing, and project scaffolding.
-              </p>
-              <a
-                href="https://github.com/KANAGARAJ-M"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-link"
-              >
-                Browse repositories &nearr;
-              </a>
-            </div>
-          </article>
+            <a href="https://github.com/KANAGARAJ-M/id_generator" target="_blank" rel="noopener noreferrer" class="card spotlight-card reveal-card">
+              <div class="card-top">
+                <span class="card-title">id_generator</span>
+                <span class="arrow">&nearr;</span>
+              </div>
+              <p class="card-desc">Lightweight unique identifier generator.</p>
+              <span class="card-repo">KANAGARAJ-M/id_generator</span>
+            </a>
 
-          <article class="work-item">
-            <button
-              type="button"
-              class="work-trigger"
-              aria-expanded="false"
-              aria-controls="work-detail-4"
-            >
-              <span class="work-num mono">04</span>
-              <span class="work-title">
-                <strong>Web &amp; Application Engineering</strong>
-                <span class="work-role">Full-Stack Developer</span>
-              </span>
-              <span class="work-tags mono">Frontend &middot; Backend &middot; APIs</span>
-              <span class="work-toggle-icon" aria-hidden="true">+</span>
-            </button>
-            <div id="work-detail-4" class="work-detail" hidden>
-              <p>
-                Designing and shipping fast, accessible web interfaces and reliable backend
-                services with clean separation of concerns and strong maintainability.
-              </p>
-              <a
-                href="https://github.com/KANAGARAJ-M"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-link"
-              >
-                View profile &nearr;
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Engineering Focus -->
-    <section id="focus" class="section section-ruled">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-index mono">03</span>
-          <div>
-            <h2>Engineering Focus</h2>
-            <p class="section-sub">
-              Principles and areas where I spend most of my time.
-            </p>
+            <a href="https://github.com/KANAGARAJ-M/browser_webview" target="_blank" rel="noopener noreferrer" class="card spotlight-card reveal-card">
+              <div class="card-top">
+                <span class="card-title">browser_webview</span>
+                <span class="arrow">&nearr;</span>
+              </div>
+              <p class="card-desc">Embedded browser and webview component.</p>
+              <span class="card-repo">KANAGARAJ-M/browser_webview</span>
+            </a>
           </div>
         </div>
 
-        <div class="focus-columns">
-          <div class="focus-col">
-            <h3>Language &amp; Tooling</h3>
-            <p>
-              Lexers, parsers, AST design, and developer ergonomics. I care deeply about how tools
-              communicate with engineers through clear diagnostics and fast feedback loops.
-            </p>
-          </div>
-          <div class="focus-col">
-            <h3>Open Source Craft</h3>
-            <p>
-              Writing readable code, documenting architectural decisions, and shipping focused pull
-              requests that respect existing project conventions and maintainers’ time.
-            </p>
-          </div>
-          <div class="focus-col">
-            <h3>Systems &amp; Web</h3>
-            <p>
-              Building responsive, accessible web applications and dependable backend services
-              without unnecessary dependencies or bloated abstractions.
-            </p>
+        <div class="category">
+          <h3 class="category-title reveal">UI, Forms &amp; Styling Packages</h3>
+          <div class="grid">
+            <a href="https://github.com/bluedev-in/input_forms" target="_blank" rel="noopener noreferrer" class="card spotlight-card reveal-card">
+              <div class="card-top">
+                <span class="card-title">input_forms</span>
+                <span class="arrow">&nearr;</span>
+              </div>
+              <p class="card-desc">Reusable input form fields and validation package.</p>
+              <span class="card-repo">bluedev-in/input_forms</span>
+            </a>
+
+            <a href="https://github.com/KANAGARAJ-M/auto_form_builder" target="_blank" rel="noopener noreferrer" class="card spotlight-card reveal-card">
+              <div class="card-top">
+                <span class="card-title">auto_form_builder</span>
+                <span class="arrow">&nearr;</span>
+              </div>
+              <p class="card-desc">Dynamic form generation package.</p>
+              <span class="card-repo">KANAGARAJ-M/auto_form_builder</span>
+            </a>
+
+            <a href="https://github.com/KANAGARAJ-M/gradient_color_and_styles" target="_blank" rel="noopener noreferrer" class="card spotlight-card reveal-card">
+              <div class="card-top">
+                <span class="card-title">gradient_color_and_styles</span>
+                <span class="arrow">&nearr;</span>
+              </div>
+              <p class="card-desc">Color palettes, gradients, and reusable UI styles.</p>
+              <span class="card-repo">KANAGARAJ-M/gradient_color_and_styles</span>
+            </a>
+
+            <a href="https://github.com/KANAGARAJ-M/cus_theme" target="_blank" rel="noopener noreferrer" class="card spotlight-card reveal-card">
+              <div class="card-top">
+                <span class="card-title">cus_theme</span>
+                <span class="arrow">&nearr;</span>
+              </div>
+              <p class="card-desc">Custom application theming helper package.</p>
+              <span class="card-repo">KANAGARAJ-M/cus_theme</span>
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="section section-ruled">
-      <div class="container contact-layout">
-        <div class="section-header">
-          <span class="section-index mono">04</span>
-          <div>
-            <h2>Let’s Connect</h2>
-            <p class="section-sub">
-              Open to collaborating on open source projects, language tooling, and software engineering roles.
-            </p>
-          </div>
+    <section id="contact" class="section reveal">
+      <div class="container two-col">
+        <div>
+          <h2>Contact</h2>
         </div>
-
-        <div class="contact-actions">
-          <div class="contact-row">
-            <span class="contact-label mono">Email</span>
-            <div class="contact-value-group">
-              <a href="mailto:kanagarajm638@gmail.com" class="contact-link">
-                kanagarajm638@gmail.com
-              </a>
-              <button type="button" id="copy-email" class="btn-inline">Copy</button>
-            </div>
-          </div>
-
-          <div class="contact-row">
-            <span class="contact-label mono">GitHub</span>
-            <a
-              href="https://github.com/KANAGARAJ-M"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="contact-link"
-            >
-              github.com/KANAGARAJ-M &nearr;
+        <div class="contact-content">
+          <p>
+            Open to collaborating on open source projects, developer tools, and software engineering work.
+          </p>
+          <div class="contact-links">
+            <a href="mailto:kanagarajm638@gmail.com">kanagarajm638@gmail.com</a>
+            <a href="https://github.com/KANAGARAJ-M" target="_blank" rel="noopener noreferrer">
+              github.com/KANAGARAJ-M <span class="arrow-inline">&nearr;</span>
             </a>
           </div>
         </div>
@@ -442,8 +276,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="mono">&copy; <span id="year"></span> KANAGARAJ &middot; Creator of SENG Language</p>
-      <a href="#top" class="text-link">Back to top &uarr;</a>
+      <span>KANAGARAJ</span>
+      <span>github.com/KANAGARAJ-M</span>
     </div>
   </footer>
 

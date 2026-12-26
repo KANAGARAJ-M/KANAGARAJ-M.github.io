@@ -1,187 +1,116 @@
 (function () {
   "use strict";
 
-  // Theme Toggle
-  const root = document.documentElement;
-  const themeToggle = document.getElementById("theme-toggle");
-  const themeLabel = themeToggle ? themeToggle.querySelector(".theme-label") : null;
+  // 1. Typing / Role Rotator in Hero
+  const roleEl = document.getElementById("role-rotator");
+  const roles = [
+    "Software Developer",
+    "Open Source Contributor",
+    "Creator of SENG Language"
+  ];
 
-  function syncThemeUI() {
-    const isDark = root.getAttribute("data-theme") === "dark";
-    if (themeToggle) {
-      themeToggle.setAttribute("aria-pressed", String(isDark));
-    }
-    if (themeLabel) {
-      themeLabel.textContent = isDark ? "Light" : "Dark";
-    }
-  }
+  if (roleEl) {
+    let roleIdx = 0;
+    let charIdx = roles[0].length;
+    let isDeleting = true;
 
-  syncThemeUI();
-
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      const nextIsDark = root.getAttribute("data-theme") !== "dark";
-      if (nextIsDark) {
-        root.setAttribute("data-theme", "dark");
-        localStorage.setItem("theme", "dark");
+    function tickRole() {
+      const current = roles[roleIdx];
+      if (isDeleting) {
+        charIdx -= 1;
+        roleEl.textContent = current.slice(0, charIdx);
+        if (charIdx === 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+          setTimeout(tickRole, 320);
+          return;
+        }
+        setTimeout(tickRole, 36);
       } else {
-        root.removeAttribute("data-theme");
-        localStorage.setItem("theme", "light");
+        charIdx += 1;
+        roleEl.textContent = current.slice(0, charIdx);
+        if (charIdx === current.length) {
+          isDeleting = true;
+          setTimeout(tickRole, 1800);
+          return;
+        }
+        setTimeout(tickRole, 62);
       }
-      syncThemeUI();
+    }
+
+    setTimeout(tickRole, 1800);
+  }
+
+  // 2. Scroll Progress Bar & Active Nav Link
+  const progressBar = document.getElementById("scroll-progress");
+  const navLinks = document.querySelectorAll(".nav a");
+  const sections = document.querySelectorAll("main section[id]");
+
+  function updateScroll() {
+    if (progressBar) {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+      progressBar.style.transform = `scaleX(${ratio})`;
+    }
+
+    let currentId = "";
+    sections.forEach((sec) => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= 140) {
+        currentId = sec.id;
+      }
+    });
+
+    navLinks.forEach((link) => {
+      const href = link.getAttribute("href");
+      link.classList.toggle("is-active", href === `#${currentId}`);
     });
   }
 
-  // SENG Code Preview Tabs & Interactive Output
-  const samples = {
-    hello: {
-      command: "$ seng run hello.seng",
-      code: [
-        "// hello.seng — SENG Language",
-        "fn greet(name: str) -> str {",
-        '  return "Hello from SENG, " + name + "!"',
-        "}",
-        "",
-        'print(greet("KANAGARAJ"))'
-      ].join("\n"),
-      output: "Hello from SENG, KANAGARAJ!"
-    },
-    pipeline: {
-      command: "$ seng run pipeline.seng",
-      code: [
-        "// pipeline.seng — Compiler stages",
-        "let stages = [",
-        '  "Lexer",',
-        '  "Parser (AST)",',
-        '  "Analyzer",',
-        '  "Runtime"',
-        "]",
-        "",
-        "for stage in stages {",
-        '  print("[ok] " + stage)',
-        "}"
-      ].join("\n"),
-      output: "[ok] Lexer  [ok] Parser (AST)  [ok] Analyzer  [ok] Runtime"
-    },
-    oss: {
-      command: "$ seng run profile.seng",
-      code: [
-        "// profile.seng — Maintainer record",
-        "let dev = {",
-        '  name: "KANAGARAJ",',
-        '  role: "Developer & OSS Contributor",',
-        '  project: "SENG Language",',
-        '  github: "github.com/KANAGARAJ-M"',
-        "}",
-        "",
-        'print(dev.name + " :: " + dev.project)'
-      ].join("\n"),
-      output: "KANAGARAJ :: SENG Language"
-    }
-  };
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  updateScroll();
 
-  let activeTabKey = "hello";
-  const codeContent = document.getElementById("code-content");
-  const outputPrompt = document.querySelector(".output-prompt");
-  const outputText = document.getElementById("output-text");
-  const tabButtons = document.querySelectorAll(".code-tab");
-  const runBtn = document.getElementById("run-sample");
-  const copySampleBtn = document.getElementById("copy-sample");
+  // 3. Staggered Scroll Reveals for Sections & Cards
+  const revealSections = document.querySelectorAll(".reveal");
+  const revealCards = document.querySelectorAll(".reveal-card");
 
-  function renderSample(key) {
-    const sample = samples[key];
-    if (!sample || !codeContent) return;
-    activeTabKey = key;
-    codeContent.textContent = sample.code;
-
-    if (outputPrompt) {
-      outputPrompt.textContent = sample.command;
-    }
-    if (outputText) {
-      outputText.textContent = 'Click "Run" to preview output';
-      outputText.classList.remove("is-ran");
-    }
-
-    tabButtons.forEach((btn) => {
-      const isSelected = btn.getAttribute("data-tab") === key;
-      btn.classList.toggle("is-active", isSelected);
-      btn.setAttribute("aria-selected", String(isSelected));
-    });
-  }
-
-  tabButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const key = btn.getAttribute("data-tab");
-      if (key) renderSample(key);
-    });
+  revealCards.forEach((card, index) => {
+    const delay = (index % 4) * 80;
+    card.style.setProperty("--card-delay", `${delay}ms`);
   });
 
-  if (runBtn) {
-    runBtn.addEventListener("click", () => {
-      const sample = samples[activeTabKey];
-      if (sample && outputText) {
-        outputText.textContent = sample.output;
-        outputText.classList.add("is-ran");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.08,
+        rootMargin: "0px 0px -24px 0px"
       }
-    });
+    );
+
+    revealSections.forEach((el) => observer.observe(el));
+    revealCards.forEach((el) => observer.observe(el));
+  } else {
+    revealSections.forEach((el) => el.classList.add("is-visible"));
+    revealCards.forEach((el) => el.classList.add("is-visible"));
   }
 
-  if (copySampleBtn) {
-    copySampleBtn.addEventListener("click", async () => {
-      const sample = samples[activeTabKey];
-      if (!sample || !navigator.clipboard) return;
-      try {
-        await navigator.clipboard.writeText(sample.code);
-        copySampleBtn.textContent = "Copied";
-        setTimeout(() => {
-          copySampleBtn.textContent = "Copy";
-        }, 1500);
-      } catch {
-        copySampleBtn.textContent = "Failed";
-      }
-    });
-  }
-
-  renderSample("hello");
-
-  // Expandable Work Rows
-  const workTriggers = document.querySelectorAll(".work-trigger");
-  workTriggers.forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      const detailId = trigger.getAttribute("aria-controls");
-      const detail = detailId ? document.getElementById(detailId) : null;
-      const icon = trigger.querySelector(".work-toggle-icon");
-      if (!detail) return;
-
-      const isExpanded = trigger.getAttribute("aria-expanded") === "true";
-      trigger.setAttribute("aria-expanded", String(!isExpanded));
-      detail.hidden = isExpanded;
-      if (icon) {
-        icon.textContent = isExpanded ? "+" : "−";
-      }
+  // 4. Cursor Spotlight on Cards & Featured Box
+  const spotlightCards = document.querySelectorAll(".spotlight-card");
+  spotlightCards.forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty("--mouse-x", `${x}px`);
+      card.style.setProperty("--mouse-y", `${y}px`);
     });
   });
-
-  // Copy Email
-  const copyEmailBtn = document.getElementById("copy-email");
-  if (copyEmailBtn) {
-    copyEmailBtn.addEventListener("click", async () => {
-      if (!navigator.clipboard) return;
-      try {
-        await navigator.clipboard.writeText("kanagarajm638@gmail.com");
-        copyEmailBtn.textContent = "Copied";
-        setTimeout(() => {
-          copyEmailBtn.textContent = "Copy";
-        }, 1500);
-      } catch {
-        copyEmailBtn.textContent = "Failed";
-      }
-    });
-  }
-
-  // Footer Year
-  const yearEl = document.getElementById("year");
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
-  }
 })();
